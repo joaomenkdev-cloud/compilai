@@ -30,9 +30,11 @@ export function Folha({ visivel, aoFechar, titulo, acoes, children }: Props) {
   const insets = useSafeAreaInsets();
   return (
     <Modal visible={visivel} transparent animationType="fade" onRequestClose={aoFechar}>
-      <Pressable style={estilos.fundo} onPress={aoFechar} accessibilityLabel="Fechar" accessibilityRole="button">
-        {/* Pressable interno sem ação: toques dentro da folha não a fecham. */}
-        <Pressable style={[estilos.folha, { paddingBottom: insets.bottom + espaco.lg }]} onPress={() => {}} accessible={false}>
+      <View style={estilos.fundo}>
+        {/* O fundo clicável fica ATRÁS da folha, como irmão (e não em volta dela): assim as teclas
+            digitadas num campo da folha (ex.: espaço) não chegam nele e não fecham a folha na web. */}
+        <Pressable style={StyleSheet.absoluteFill} onPress={aoFechar} accessibilityLabel="Fechar" accessibilityRole="button" />
+        <View style={[estilos.folha, { paddingBottom: insets.bottom + espaco.lg }]}>
           <View style={estilos.alca} />
           {titulo ? (
             <Text style={estilos.titulo} accessibilityRole="header">
@@ -65,8 +67,8 @@ export function Folha({ visivel, aoFechar, titulo, acoes, children }: Props) {
               <Text style={[estilos.textoAcao, { color: cores.textoSuave }]}>Cancelar</Text>
             </Pressable>
           ) : null}
-        </Pressable>
-      </Pressable>
+        </View>
+      </View>
     </Modal>
   );
 }
